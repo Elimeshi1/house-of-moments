@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>House of Moments</title>
-<meta name="description" content="House of Moments: בית גדול ומעוצב להשכרה לסדנאות, מפגשים, חגיגות והתארגנות כלה. חלל מרכזי ענק, גג עם נוף, שני מטבחים ופינת מוזיקה.">
+<meta name="description" content="House of Moments: בית גדול ומעוצב להשכרה לסדנאות, מפגשים, חגיגות והתארגנות כלה. חלל מרכזי ענק, מרפסת עם נוף, שני מטבחים ופינת מוזיקה.">
 <meta property="og:title" content="House of Moments">
 <meta property="og:description" content="בית גדול ומעוצב להשכרה לסדנאות, מפגשים, חגיגות והתארגנות כלה.">
 <meta property="og:image" content="media/roof-sun.jpg">
 <meta name="theme-color" content="#26343b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2326343b'/%3E%3Cpath d='M8 26V14l8-6 8 6v12' fill='none' stroke='%23e8b04e' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="media/film-poster.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&family=Unbounded:wght@400;600&display=swap" rel="stylesheet">
@@ -42,19 +44,28 @@ nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1}
 nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 @media(max-width:900px){nav ul{display:none}}
 
-/* hero */
+/* hero: the film keeps its portrait frame on wide screens, the wordmark runs across it */
 .hero{position:relative;height:100svh;min-height:620px;background:var(--slate);color:#fff;overflow:hidden;isolation:isolate}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,28,32,.5) 0,transparent 22%,transparent 45%,rgba(20,28,32,.78) 100%)}
-.hero .copy{position:absolute;inset:auto var(--pad) 0;padding-bottom:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px}
-.hero h1{font:400 clamp(19px,1.7vw,24px)/1.5 var(--he);max-width:30ch}
+.hero video{position:absolute;top:0;left:0;height:100%;aspect-ratio:9/16;width:auto;object-fit:cover;z-index:-2;background:#1b262b}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:38%;z-index:-1;background:linear-gradient(180deg,transparent,rgba(20,28,32,.6))}
+.hero .copy{position:absolute;inset:0 var(--pad);display:grid;grid-template-rows:1fr auto;padding-bottom:clamp(20px,3vw,36px)}
+.hero .text{align-self:center;max-width:min(560px,calc(100vw - 56.25svh - 2*var(--pad) - 40px));padding-top:60px}
+.hero h1{font:500 clamp(30px,3.1vw,50px)/1.2 var(--he);letter-spacing:-.015em}
+.hero .sub{font-size:clamp(17px,1.3vw,20px);opacity:.75;margin:18px 0 30px;max-width:40ch}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px}
-.hero .word{grid-column:1/-1;font:600 clamp(44px,11.2vw,190px)/.86 var(--lat);letter-spacing:-.045em;direction:ltr;text-align:left;white-space:nowrap;margin-top:6px;overflow:hidden}
+.hero .word{font:600 100px/.86 var(--lat);letter-spacing:-.045em;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden}
 .hero .word span{display:inline-block;animation:up 1.5s cubic-bezier(.16,.8,.2,1) .2s both}
 @keyframes up{from{transform:translateY(105%)}to{transform:none}}
 .hero .fade{animation:fade 1.2s ease .9s both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@media(max-width:760px){.hero .copy{grid-template-columns:1fr}.hero .word{font-size:13.4vw}}
+@media(max-aspect-ratio:4/5),(max-width:760px){
+  .hero video{inset:0;width:100%;aspect-ratio:auto}
+  .hero::after{inset:0;height:auto;background:linear-gradient(180deg,rgba(20,28,32,.45) 0,transparent 20%,transparent 42%,rgba(20,28,32,.8) 100%)}
+  .hero .copy{grid-template-rows:1fr auto auto;inset:auto var(--pad) 0;height:100%}
+  .hero .text{grid-row:2;max-width:none;padding:0 0 18px}
+  .hero h1{font-size:clamp(22px,5.4vw,34px)}.hero .sub{margin:8px 0 18px}
+  .hero .word{grid-row:3}
+}
 
 /* intro */
 .intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(40px,8vw,140px);padding:clamp(80px,11vw,170px) var(--pad);max-width:1500px;margin-inline:auto}
@@ -64,7 +75,7 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 .index a{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:18px;transition:padding .3s,color .3s}
 .index a:hover{padding-inline-start:10px;color:var(--blue)}
 .index small{font:400 12px var(--lat);color:var(--mute);direction:ltr}
-@media(max-width:860px){.intro{grid-template-columns:1fr}}
+@media(max-width:860px){.intro{grid-template-columns:1fr}.index{display:none}}
 
 /* tour: vertical scroll drives a horizontal walk through the house */
 .tour{position:relative;background:var(--slate);color:#fff}
@@ -73,32 +84,19 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 .tour h2{font:500 clamp(30px,3.4vw,50px)/1.1 var(--he)}
 .tour .count{font:400 14px var(--lat);opacity:.6;direction:ltr}
 .track{display:flex;gap:clamp(16px,2vw,32px);padding-inline:var(--pad);will-change:transform;margin-top:clamp(70px,9vh,100px)}
-.stop{flex:0 0 auto;width:clamp(260px,30vw,460px);margin:0}
-.stop:nth-child(3n+1){width:clamp(300px,44vw,720px)}
-.stop .ph{height:min(58svh,620px);overflow:hidden;border-radius:4px;background:#1b262b}
-.stop img{width:100%;height:100%;object-fit:cover}
-.stop figcaption{display:flex;gap:18px;align-items:baseline;padding-top:16px}
-.stop b{font:500 21px var(--he);white-space:nowrap}
-.stop span{opacity:.7;font-size:15.5px;line-height:1.5}
+.stop{flex:0 0 auto;width:min-content;margin:0}
+.stop img{height:min(60svh,640px);width:auto;max-width:none;border-radius:4px;background:#1b262b}
+.stop figcaption{padding-top:14px;line-height:1.45}
+.stop b{display:block;font:500 20px var(--he)}
+.stop span{display:block;opacity:.7;font-size:15px;min-width:220px}
 .bar{position:absolute;bottom:clamp(24px,4vh,40px);inset-inline:var(--pad);height:2px;background:rgba(255,255,255,.15)}
 .bar i{display:block;height:100%;width:0;background:var(--glow)}
 @media(max-width:760px),(prefers-reduced-motion:reduce){
   .tour{height:auto!important}.tour .pin{position:relative;height:auto;padding:110px 0 50px}
   .tour header{position:static;padding-inline:var(--pad)}
   .track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:8px;scrollbar-width:none}
-  .stop,.stop:nth-child(3n+1){width:78vw;scroll-snap-align:center}.stop .ph{height:62svh}
-  .stop figcaption{flex-direction:column;gap:2px}.bar{display:none}
+  .stop{scroll-snap-align:center}.stop img{height:min(64svh,560px)}.bar{display:none}
 }
-
-/* roof */
-.roof{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.roof img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-@media(max-aspect-ratio:4/5){.roof img{object-position:50% 75%}}
-.roof::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(20,26,30,.75),transparent 55%)}
-.roof .copy{padding:0 var(--pad) clamp(40px,7vw,90px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 60px;align-items:end;width:100%}
-.roof h2{font:600 clamp(80px,15vw,240px)/.8 var(--he);letter-spacing:-.04em}
-.roof p{font:300 clamp(19px,1.8vw,26px)/1.45 var(--he);max-width:28ch}
-@media(max-width:760px){.roof .copy{grid-template-columns:1fr}}
 
 /* uses */
 .uses{padding:clamp(80px,10vw,160px) var(--pad);max-width:1500px;margin-inline:auto}
@@ -109,25 +107,24 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 .list a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 90px;gap:24px;align-items:center;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--rule);text-decoration:none}
 .list h3{font:400 clamp(28px,3.6vw,54px)/1.05 var(--he);letter-spacing:-.02em;transition:color .3s}
 .list p{color:var(--mute);font-size:16.5px;max-width:40ch}
-.list img{width:90px;height:110px;object-fit:cover;border-radius:3px;justify-self:end}
+.list img{width:80px;height:120px;object-fit:cover;border-radius:3px;justify-self:end}
 .list a:hover h3{color:var(--blue)}
 @media(hover:hover) and (min-width:900px){
-  .list img{position:absolute;inset-inline-end:16%;top:50%;width:240px;height:300px;margin-top:-150px;opacity:0;transform:scale(.94) rotate(-2deg);transition:opacity .35s,transform .5s;pointer-events:none;z-index:2;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  .list img{position:absolute;inset-inline-end:16%;top:50%;width:230px;height:380px;margin-top:-190px;opacity:0;transform:scale(.94) rotate(-2deg);transition:opacity .35s,transform .5s;pointer-events:none;z-index:2;box-shadow:0 30px 60px rgba(0,0,0,.25)}
   .list a:hover img{opacity:1;transform:none}
   .list a{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
-@media(max-width:760px){.uses .top{grid-template-columns:1fr}.list a{grid-template-columns:minmax(0,1fr) 80px;gap:4px 16px}.list p{grid-column:1;font-size:15px}.list img{grid-row:1/3;grid-column:2;width:80px;height:100px}}
+@media(max-width:760px){.uses .top{grid-template-columns:1fr}.list a{grid-template-columns:minmax(0,1fr) 80px;gap:4px 16px}.list p{grid-column:1;font-size:15px}.list img{grid-row:1/3;grid-column:2;width:70px;height:110px}}
 
 /* gallery */
 .gal{padding:0 var(--pad) clamp(80px,10vw,150px);max-width:1500px;margin-inline:auto}
 .gal h2{font:500 clamp(30px,3.4vw,50px)/1.1 var(--he);margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,260px);grid-auto-flow:dense;gap:10px}
-.grid button{all:unset;cursor:zoom-in;overflow:hidden;border-radius:3px;background:var(--rule)}
+.grid{columns:4 240px;column-gap:10px}
+.grid button{all:unset;display:block;cursor:zoom-in;overflow:hidden;border-radius:3px;background:var(--rule);margin-bottom:10px;break-inside:avoid}
 .grid button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-.grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.grid button:hover img{transform:scale(1.04)}
-.grid .t{grid-row:span 2}.grid .w{grid-column:span 2}.grid .b{grid-column:span 2;grid-row:span 2}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw}.grid .b{grid-column:span 2}}
+.grid img{width:100%;height:auto;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.grid button:hover img{transform:scale(1.03)}
+@media(max-width:760px){.grid{columns:2;column-gap:8px}.grid button{margin-bottom:8px}}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(14,19,22,.96);display:none;align-items:center;justify-content:center}
 .lb.on{display:flex}
 .lb img{max-width:92vw;max-height:88svh;border-radius:3px}
@@ -135,7 +132,7 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 .lb .x{top:20px;left:20px}.lb .p{right:20px;top:50%}.lb .n{left:20px;top:50%}
 
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--slate);color:#fff}
+.contact{display:grid;grid-template-columns:clamp(300px,34vw,520px) minmax(0,1fr);background:var(--slate);color:#fff}
 .contact .pic{position:relative;min-height:560px}
 .contact .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .contact .side{padding:clamp(60px,8vw,120px) var(--pad)}
@@ -155,7 +152,7 @@ textarea{min-height:80px;resize:vertical}
 form .btn{grid-column:1/-1;justify-self:start;margin-top:8px}
 .out{grid-column:1/-1;display:none;white-space:pre-line;font-size:15.5px;border-inline-start:2px solid var(--glow);padding-inline-start:16px}
 .out.on{display:block}
-@media(max-width:860px){.contact{grid-template-columns:1fr}.contact .pic{min-height:52svh}}
+@media(max-width:860px){.contact{grid-template-columns:1fr}.contact .pic{min-height:0;aspect-ratio:4/5}}
 @media(max-width:480px){form{grid-template-columns:1fr}}
 
 footer{background:var(--slate);color:rgba(255,255,255,.6);padding:0 var(--pad) 36px;border-top:1px solid rgba(255,255,255,.08)}
@@ -172,7 +169,6 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;m
   <a class="mark" href="#top">House of Moments</a>
   <ul>
     <li><a href="#tour">סיור בבית</a></li>
-    <li><a href="#roof">הגג</a></li>
     <li><a href="#uses">לכל מטרה</a></li>
     <li><a href="#gallery">גלריה</a></li>
   </ul>
@@ -180,16 +176,19 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;m
 </nav>
 
 <header class="hero" id="top">
-  <video id="film" autoplay muted loop playsinline preload="auto" poster="media/film-wide.jpg"></video>
+  <video id="film" autoplay muted loop playsinline preload="auto" poster="media/film-poster.webp" src="media/film.mp4"></video>
   <div class="copy">
-    <h1 class="fade">בית גדול ומעוצב להשכרה, לסדנאות, למפגשים, לחגיגות ולהתארגנות כלה.</h1>
-    <div class="cta fade"><a class="btn glow" href="#contact">בדיקת תאריך פנוי</a><a class="btn ghost" href="#tour">סיור בבית</a></div>
+    <div class="text fade">
+      <h1>בית גדול ומעוצב להשכרה</h1>
+      <p class="sub">לסדנאות, למפגשים, לחגיגות ולהתארגנות כלה. חלל מרכזי ענק, מרפסת עם נוף פתוח ופינות ישיבה בכל מקום.</p>
+      <div class="cta"><a class="btn glow" href="#contact">בדיקת תאריך פנוי</a><a class="btn ghost" href="#tour">סיור בבית</a></div>
+    </div>
     <div class="word" aria-hidden="true"><span>House of Moments</span></div>
   </div>
 </header>
 
 <section class="intro" aria-label="על הבית">
-  <p class="big">חלל מרכזי ענק עם חלונות לכל האורך, <b>גג עם נוף פתוח להרים</b>, שני מטבחים, פינת מוזיקה, חצר ופינות ישיבה בכל מקום. מקום שנוצר מתוך אהבה לאסתטיקה ולאירוח.</p>
+  <p class="big">חלל מרכזי ענק עם חלונות לכל האורך, <b>מרפסת גדולה עם נוף פתוח להרים</b>, שני מטבחים, פינת מוזיקה, חצר ופינות ישיבה בכל מקום. מקום שנוצר מתוך אהבה לאסתטיקה ולאירוח.</p>
   <ul class="index" id="index"></ul>
 </section>
 
@@ -198,14 +197,6 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;m
     <header><h2>סיור בבית</h2><span class="count" id="count"></span></header>
     <div class="track" id="track"></div>
     <div class="bar"><i id="bar"></i></div>
-  </div>
-</section>
-
-<section class="roof" id="roof">
-  <img src="media/roof-sun.jpg" alt="מרפסת הגג בשקיעה, עם תאורה חמה, כיסאות תלויים ונוף להרים" loading="lazy">
-  <div class="copy">
-    <h2>הגג</h2>
-    <p>מרפסת גג גדולה עם כיסאות תלויים, תאורה חמה ונוף פתוח להרים. במיוחד בשעת השקיעה.</p>
   </div>
 </section>
 
@@ -223,7 +214,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;m
 </section>
 
 <section class="contact" id="contact">
-  <div class="pic"><img src="media/dusk.jpg" alt="החלל המרכזי בערב, עם החלונות הגדולים" loading="lazy"></div>
+  <div class="pic" id="cpic"></div>
   <div class="side">
     <h2>נשמח לארח אתכם</h2>
     <p class="lead">השאירו פרטים ונחזור אליכם עם זמינות, מחירים ותיאום ביקור בבית. הבית נמצא בביתר עילית.</p>
@@ -258,24 +249,27 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;m
 const PHONE = '';
 const $ = id => document.getElementById(id);
 
-// film: landscape or portrait cut
-const film = $('film'), tall = matchMedia('(max-aspect-ratio: 4/5)');
-const setFilm = () => { const s = tall.matches ? 'tall' : 'wide'; if (!film.src.includes(s)) { film.poster = `media/film-${s}.jpg`; film.src = `media/film-${s}.mp4`; film.play().catch(()=>{}); } };
-setFilm(); tall.addEventListener?.('change', setFilm);
+// responsive images: light WebP in 3 sizes, real proportions reserved before load
+const DIM = {"bar":[788,1400],"bath-a":[788,1400],"bath-b":[788,1400],"bath-c":[788,1400],"bath-d":[788,1400],"bath-e":[788,1400],"beanbags":[506,900],"bride":[619,1100],"coffee":[900,1600],"dusk":[1126,2000],"egg":[506,900],"entry":[788,1400],"event-arch":[900,1600],"garland":[506,900],"guitars":[900,1600],"hall-eve":[2048,1152],"hammock-wide":[1600,1200],"kitchen-b":[787,1400],"kitchen-c":[788,1400],"kitchen-wine":[788,1400],"kitchen":[900,1600],"kitchen2-b":[788,1400],"kitchen2":[788,1400],"music":[900,1600],"open-a":[1238,2200],"open-c":[900,1600],"open-d":[900,1600],"open-e":[788,1400],"open-f":[788,1400],"piano":[1200,1600],"roof-day":[1125,2000],"roof-sun":[1239,2200],"roof-sun2":[901,1600],"stairs":[788,1400],"sunset-wide":[2400,1800],"table-wide":[2400,1350],"view":[506,900],"vitrine":[900,1600],"yard":[900,1600]};
+const srcs = n => { const [w,h] = DIM[n], m = Math.max(w,h); return [640,1200,1800].filter(s => s===640 || s<=m).map(s => [`media/w/${n}-${s}.webp`, Math.round(w*Math.min(1,s/m))]); };
+const pic = (n, sizes, alt='', lazy=true) => { const s = srcs(n), [w,h] = DIM[n]; return `<img src="${s[Math.min(1,s.length-1)][0]}" srcset="${s.map(([u,x]) => `${u} ${x}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" decoding="async"${lazy ? ' loading="lazy"' : ''}>`; };
+const big = n => srcs(n).at(-1)[0];
 
 // tour stops
 const stops = [
-  ['open-a','החלל המרכזי','חלל פתוח וגדול, עם חלונות לכל האורך וסקיילייט.'],
-  ['sofa','פינות ישיבה','ספות, פופים וכיסאות תלויים, מקום לכולם.'],
-  ['hammock','פינת הערסל','ערסל באור השמש, ליד החלונות.'],
+  ['open-a','החלל המרכזי','חלל פתוח וגדול, חלונות לכל האורך וסקיילייט.'],
+  ['hall-eve','החלל בערב','תאורה חמה, ויטרינה מוארת והמטבח ברקע.'],
+  ['open-c','שולחן האוכל','שולחן ארוך ליד החלונות, לארוחות ולמפגשים.'],
+  ['hammock-wide','פינת הערסל','ערסל וכיסא תלוי באור השמש.'],
   ['music','פינת המוזיקה','גיטרות, פסנתר ותופים, ליד המדרגות.'],
   ['kitchen','המטבח','אי עץ ארוך, כיסאות בר ופינת קפה.'],
   ['kitchen2','המטבח השני','מטבח נוסף, לבן ואבן, להכנות.'],
   ['bath-b','חדרי הרחצה','חיפוי אבן, אמבטיה ומקלחות.'],
-  ['roof-day','הגג','מרפסת גג עם כיסאות תלויים ונוף פתוח.'],
+  ['roof-day','המרפסת','מרפסת גדולה עם כיסאות תלויים ונוף פתוח.'],
+  ['roof-sun','המרפסת בערב','תאורה חמה לאורך המעקה, בשעת השקיעה.'],
   ['yard','החצר','חצר עם דשא, צמודה לבית.'],
 ];
-$('track').innerHTML = stops.map(([i,t,s],n) => `<figure class="stop" id="s-${i}"><div class="ph"><img src="media/${i}.jpg" alt="${t}" ${n>2?'loading="lazy"':''}></div><figcaption><b>${t}</b><span>${s}</span></figcaption></figure>`).join('');
+$('track').innerHTML = stops.map(([i,t,s],n) => `<figure class="stop">${pic(i, `${Math.ceil(640*DIM[i][0]/DIM[i][1])}px`, t, n>2)}<figcaption><b>${t}</b><span>${s}</span></figcaption></figure>`).join('');
 $('index').innerHTML = stops.map(([i,t],n) => `<li><a href="#tour" data-n="${n}">${t}<small>${String(n+1).padStart(2,'0')}</small></a></li>`).join('');
 
 // pinned horizontal walk
@@ -320,21 +314,23 @@ const kinds = [
   ['event-arch','ימי הולדת וחגיגות','מקום לעצב, לחגוג ולרקוד.'],
   ['beanbags','ערבי בנות','ספות, פופים וכיסאות תלויים.'],
   ['guitars','ערבי שירה','גיטרות, פסנתר ותופים שמחכים לכם.'],
-  ['roof-sun2','צילומים','הגג בשקיעה, המטבח הכחול ואור טבעי בכל החלל.'],
+  ['roof-sun2','צילומים','המרפסת בשקיעה, החלונות הגדולים ואור טבעי בכל החלל.'],
   ['bride','התארגנות כלה','חלל גדול ומואר לאיפור, לשיער ולשמלה.'],
 ];
-$('list').innerHTML = kinds.map(([i,t,s],n) => `<li><a href="#contact" data-n="${n}"><h3>${t}</h3><p>${s}</p><img src="media/${i}.jpg" alt="" loading="lazy"></a></li>`).join('');
+$('list').innerHTML = kinds.map(([i,t,s],n) => `<li><a href="#contact" data-n="${n}"><h3>${t}</h3><p>${s}</p>${pic(i,'230px')}</a></li>`).join('');
 
 // gallery
-const gal = [['hall-eve','b'],['open-c','w'],['hammock-wide','w'],['table-wide','w'],['roof-sun2','t'],['stairs','t'],['bath-d',''],['kitchen-b',''],['dusk','w'],['egg','t'],['vitrine','t'],['open-d','w'],['bath-a',''],['bar',''],['entry','t'],['view','t'],['pingpong','w'],['bath-e',''],['kitchen-wine',''],['coffee','t'],['open-e','b'],['sunset-wide','w'],['piano',''],['bath-c','']];
-$('grid').innerHTML = gal.map(([i,c],n) => `<button type="button" class="${c}" data-n="${n}" aria-label="הגדלת תמונה"><img src="media/${i}.jpg" alt="" loading="lazy"></button>`).join('');
+const gal = ['open-d','table-wide','stairs','bath-d','dusk','kitchen-b','roof-sun2','egg','vitrine','sunset-wide','bath-a','open-e','bar','entry','coffee','bath-e','kitchen-wine','open-f','piano','bath-c','kitchen2-b','view'].map(i => [i]);
+$('grid').innerHTML = gal.map(([i],n) => `<button type="button" data-n="${n}" aria-label="הגדלת תמונה">${pic(i,'(max-width:760px) 50vw, (max-width:1500px) 24vw, 360px')}</button>`).join('');
 const lb = $('lb'), lbi = $('lbi'); let cur = 0;
-const show = n => { cur = (n + gal.length) % gal.length; lbi.src = `media/${gal[cur][0]}.jpg`; lb.classList.add('on'); $('lbx').focus(); };
+const show = n => { cur = (n + gal.length) % gal.length; lbi.src = big(gal[cur][0]); lb.classList.add('on'); $('lbx').focus(); };
 const hide = () => lb.classList.remove('on');
 $('grid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.n); });
 $('lbx').onclick = hide; $('lbn').onclick = () => show(cur + 1); $('lbp').onclick = () => show(cur - 1);
 lb.addEventListener('click', e => { if (e.target === lb) hide(); });
 addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') hide(); if (e.key === 'ArrowLeft') show(cur + 1); if (e.key === 'ArrowRight') show(cur - 1); });
+
+document.getElementById('cpic').innerHTML = pic('dusk','(max-width:860px) 100vw, 34vw','החלל המרכזי בערב, עם החלונות הגדולים');
 
 // form
 const types = ['סדנה','ארוחה / מפגש','יום הולדת / חגיגה','ערב בנות','ערב שירה','צילומים','התארגנות כלה','אחר'];
