@@ -326,7 +326,7 @@ const kinds = [
 $('list').innerHTML = kinds.map(([i,t,s],n) => `<li><a href="#contact" data-n="${n}"><h3>${t}</h3><p>${s}</p><img src="media/${i}.jpg" alt="" loading="lazy"></a></li>`).join('');
 
 // gallery
-const gal = [['open-c','b'],['roof-sun2','t'],['stairs','t'],['bath-d',''],['kitchen-b',''],['dusk','w'],['egg','t'],['vitrine','t'],['open-d','w'],['bath-a',''],['bar',''],['entry','t'],['view','t'],['pingpong','w'],['bath-e',''],['kitchen-wine',''],['coffee','t'],['open-e','b'],['piano',''],['bath-c','']];
+const gal = [['hall-eve','b'],['open-c','w'],['hammock-wide','w'],['table-wide','w'],['roof-sun2','t'],['stairs','t'],['bath-d',''],['kitchen-b',''],['dusk','w'],['egg','t'],['vitrine','t'],['open-d','w'],['bath-a',''],['bar',''],['entry','t'],['view','t'],['pingpong','w'],['bath-e',''],['kitchen-wine',''],['coffee','t'],['open-e','b'],['sunset-wide','w'],['piano',''],['bath-c','']];
 $('grid').innerHTML = gal.map(([i,c],n) => `<button type="button" class="${c}" data-n="${n}" aria-label="הגדלת תמונה"><img src="media/${i}.jpg" alt="" loading="lazy"></button>`).join('');
 const lb = $('lb'), lbi = $('lbi'); let cur = 0;
 const show = n => { cur = (n + gal.length) % gal.length; lbi.src = `media/${gal[cur][0]}.jpg`; lb.classList.add('on'); $('lbx').focus(); };
